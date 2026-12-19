@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAD Contraptions · Trevor McDonald</title>
+<meta name="description" content="Physical widgets that each control one parameter of a 3D teapot model, to make learning CAD less intimidating.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="mono" href="index.html" style="text-decoration:none">Trevor McDonald</a>
+    <nav class="mono" aria-label="Main">
+      <a href="index.html">Work</a>
+      <a href="resume.pdf">Resume</a>
+      <a href="https://linkedin.com/in/trevor-mcdonald-b6b000269">LinkedIn</a>
+      <a href="https://github.com/trevor-mcdonald">GitHub</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Projects">
+  <div class="wrap">
+    <a href="index.html">Overview</a>
+    <a href="braille.html">Braille Device</a>
+    <a href="wall-street.html">Wall Street</a>
+    <a href="soil-drum.html">Soil Drum</a>
+    <a href="origins.html">Origins</a>
+    <a href="resin-cure-sensor.html">Resin Cure Sensor</a>
+    <a href="remember-when.html">Remember When</a>
+    <a href="cad-contraptions.html" aria-current="page">CAD Contraptions</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <article class="project" id="contraptions">
+    <div class="project-head">
+      <div>
+        <h2>CAD Contraptions</h2>
+        <p class="sum">Physical widgets that each control one parameter of a 3D teapot model, to make learning CAD less intimidating.</p>
+      </div>
+      <dl class="meta">
+        <div><dt>Audience</dt><dd>New CAD learners</dd></div>
+        <div><dt>Medium</dt><dd>Technology education</dd></div>
+        <div><dt>Tools</dt><dd>Arduino, Firefly, Grasshopper, Rhino</dd></div>
+      </dl>
+    </div>
+    <div class="gallery g-3">
+      <figure><button type="button" data-full="img/cad-widgets.jpg"><img src="img/cad-widgets.jpg" alt="Laser-cut board with a row of physical controls"></button><figcaption>Control board</figcaption></figure>
+      <figure><button type="button" data-full="img/cad-laptop.jpg"><img src="img/cad-laptop.jpg" alt="A hand turning a control while a teapot model changes on the laptop"></button><figcaption>Turning a control reshapes the teapot</figcaption></figure>
+      <figure><button type="button" data-full="img/cad-electronics.jpg"><img src="img/cad-electronics.jpg" alt="Arduino and sensors wired on a breadboard"></button><figcaption>Electronics</figcaption></figure>
+    </div>
+  </article>
+
+  <nav class="next" aria-label="Next project"><a href="braille.html">Next: Braille Learning Device</a></nav>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      <h2 style="font-size:28px">Let's talk</h2>
+    </div>
+    <div class="mono" style="display:grid;gap:6px;align-content:start">
+      <a href="mailto:tmcdonald@olin.edu">tmcdonald@olin.edu</a>
+      <a href="https://linkedin.com/in/trevor-mcdonald-b6b000269">linkedin.com/in/trevor-mcdonald-b6b000269</a>
+      <a href="https://github.com/trevor-mcdonald">github.com/trevor-mcdonald</a>
+      <a href="resume.pdf">Resume (PDF)</a>
+    </div>
+  </div>
+</footer>
+
+<dialog id="lightbox" aria-label="Enlarged image">
+  <button class="close" type="button" id="lb-close">Close ✕</button>
+  <img id="lb-img" alt="">
+  <p id="lb-cap"></p>
+</dialog>
+
+<script src="site.js"></script>
+</body>
+</html>

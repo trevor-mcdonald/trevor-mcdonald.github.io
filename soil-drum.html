@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soil Drum · Trevor McDonald</title>
+<meta name="description" content="A desktop machine that meters biochar by counting screw turns and tumbles it into soil in a rotating drum.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="mono" href="index.html" style="text-decoration:none">Trevor McDonald</a>
+    <nav class="mono" aria-label="Main">
+      <a href="index.html">Work</a>
+      <a href="resume.pdf">Resume</a>
+      <a href="https://linkedin.com/in/trevor-mcdonald-b6b000269">LinkedIn</a>
+      <a href="https://github.com/trevor-mcdonald">GitHub</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Projects">
+  <div class="wrap">
+    <a href="index.html">Overview</a>
+    <a href="braille.html">Braille Device</a>
+    <a href="wall-street.html">Wall Street</a>
+    <a href="soil-drum.html" aria-current="page">Soil Drum</a>
+    <a href="origins.html">Origins</a>
+    <a href="resin-cure-sensor.html">Resin Cure Sensor</a>
+    <a href="remember-when.html">Remember When</a>
+    <a href="cad-contraptions.html">CAD Contraptions</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <article class="project" id="soil">
+    <div class="project-head">
+      <div>
+        <h2>Soil Drum</h2>
+        <p class="sum">A desktop machine that meters biochar by counting screw turns and tumbles it into soil in a rotating drum.</p>
+      </div>
+      <dl class="meta">
+        <div><dt>Course</dt><dd>Bioengineering</dd></div>
+        <div><dt>Dates</dt><dd>Fall 2026</dd></div>
+        <div><dt>Feed screw</dt><dd>40 mm pitch, 3.3 turns</dd></div>
+        <div><dt>Batch</dt><dd>About 700 g</dd></div>
+        <div><dt>Tools</dt><dd>Onshape, 3D printing, Arduino Nano, stepper motors</dd></div>
+      </dl>
+    </div>
+    <div class="gallery g-hero">
+      <figure><button type="button" data-full="img/soil-drum.jpg"><img src="img/soil-drum.jpg" alt="The soil drum: a cardboard drum on red printed rollers, with a black feed tube and a cardboard hopper on a wooden base"></button><figcaption>The assembled soil drum</figcaption></figure>
+      <div class="stack">
+        <figure class="fit"><button type="button" data-full="img/soil-cad.jpg"><img src="img/soil-cad.jpg" alt="Four views of the Onshape model of the soil drum"></button><figcaption>Onshape model of the soil drum</figcaption></figure>
+        <figure><button type="button" data-full="img/soil-feed.jpg"><img src="img/soil-feed.jpg" alt="View into the outlet of the feed tube showing the printed screw, with the drum rollers in front"></button><figcaption>Feed tube outlet and screw</figcaption></figure>
+      </div>
+    </div>
+    <div class="gallery g-2">
+      <figure><button type="button" data-full="img/soil-planter.jpg"><img src="img/soil-planter.jpg" alt="The cardboard drum standing upright on its closed end as a planter"></button><figcaption>The removed drum standing upright as a planter</figcaption></figure>
+      <figure><button type="button" data-full="img/soil-electronics.jpg"><img src="img/soil-electronics.jpg" alt="Power supply, Arduino Nano on a breadboard and two stepper drivers wired beside the machine"></button><figcaption>Control electronics</figcaption></figure>
+    </div>
+    <div class="body two">
+      <div>
+        <h3>Where it started</h3>
+        <p>This originally started as a project that was just going to be me using special soil products to find what would help make it grow best.</p>
+        <p>Biochar is charcoal made by heating plant material, such as wood chips, with very little oxygen. It is carbon-rich, with a very large surface area. Interestingly, this idea stems from indigenous knowledge. Indigenous peoples of the Amazon Basin built <i>terra preta</i> (“black earth”) by working charcoal, bone, pottery, and compost into poor soils, and those soils remain fertile centuries later.</p>
+      </div>
+      <div>
+        <h3>The machine</h3>
+        <p>Its purpose is to make identical, measured batches, so that a dose can be tested, repeated, and taught. The feed tube is an archimedes screw that dispenses additive soil into the main drum. It receives the additive through a funnel, and spins powered by a stepper motor.</p>
+        <p>The drum is not fastened to the machine. It rests on the rollers and lifts straight off, and with its closed end down it stands upright as a planter, with the feed opening at the top. A batch can therefore be mixed and planted in the same container.</p>
+      </div>
+      <div>
+        <h3>Electronics</h3>
+        <p>An Arduino Nano on a breadboard drives both motors through two microstep driver modules, powered by a 24 V switching power supply. To run the program, one can control it through the serial monitor as the program prompts the user through that. The commands are simple and easy to use for even elementary students.</p>
+      </div>
+    </div>
+  </article>
+
+  <nav class="next" aria-label="Next project"><a href="origins.html">Next: Origins Kinetic Sculpture</a></nav>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      <h2 style="font-size:28px">Let's talk</h2>
+    </div>
+    <div class="mono" style="display:grid;gap:6px;align-content:start">
+      <a href="mailto:tmcdonald@olin.edu">tmcdonald@olin.edu</a>
+      <a href="https://linkedin.com/in/trevor-mcdonald-b6b000269">linkedin.com/in/trevor-mcdonald-b6b000269</a>
+      <a href="https://github.com/trevor-mcdonald">github.com/trevor-mcdonald</a>
+      <a href="resume.pdf">Resume (PDF)</a>
+    </div>
+  </div>
+</footer>
+
+<dialog id="lightbox" aria-label="Enlarged image">
+  <button class="close" type="button" id="lb-close">Close ✕</button>
+  <img id="lb-img" alt="">
+  <p id="lb-cap"></p>
+</dialog>
+
+<script src="site.js"></script>
+</body>
+</html>

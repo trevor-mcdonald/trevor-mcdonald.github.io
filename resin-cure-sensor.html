@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resin Cure Sensor · Trevor McDonald</title>
+<meta name="description" content="A sensor built into a Form 3 build plate that detects when each layer of resin has cured.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="mono" href="index.html" style="text-decoration:none">Trevor McDonald</a>
+    <nav class="mono" aria-label="Main">
+      <a href="index.html">Work</a>
+      <a href="resume.pdf">Resume</a>
+      <a href="https://linkedin.com/in/trevor-mcdonald-b6b000269">LinkedIn</a>
+      <a href="https://github.com/trevor-mcdonald">GitHub</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Projects">
+  <div class="wrap">
+    <a href="index.html">Overview</a>
+    <a href="braille.html">Braille Device</a>
+    <a href="wall-street.html">Wall Street</a>
+    <a href="soil-drum.html">Soil Drum</a>
+    <a href="origins.html">Origins</a>
+    <a href="resin-cure-sensor.html" aria-current="page">Resin Cure Sensor</a>
+    <a href="remember-when.html">Remember When</a>
+    <a href="cad-contraptions.html">CAD Contraptions</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <article class="project" id="cure">
+    <div class="project-head">
+      <div>
+        <h2>Resin Cure Sensor</h2>
+        <p class="sum">A sensor built into a Form 3 build plate that detects when each layer of resin has cured.</p>
+      </div>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Build plate CAD, sensor integration</dd></div>
+        <div><dt>Dates</dt><dd>Spring 2026</dd></div>
+        <div><dt>Team</dt><dd>4 people</dd></div>
+        <div><dt>Result</dt><dd>Detected cure of each layer</dd></div>
+        <div><dt>Tools</dt><dd>Onshape, custom PCB, MATLAB</dd></div>
+      </dl>
+    </div>
+    <div class="gallery g-3">
+      <figure class="fit"><button type="button" data-full="img/cure-cad.jpg"><img src="img/cure-cad.jpg" alt="CAD of a modified build plate with a lattice test coupon"></button><figcaption>Modified build plate and test coupon</figcaption></figure>
+      <figure><button type="button" data-full="img/cure-photo.jpg"><img src="img/cure-photo.jpg" alt="The sensor plate installed inside a Form 3 resin printer"></button><figcaption>Testing in the Form 3</figcaption></figure>
+      <figure class="fit"><button type="button" data-full="img/cure-graph.jpg"><img src="img/cure-graph.jpg" alt="Line graph of the sensor signal over time as resin cures"></button><figcaption>Sensor signal during a print</figcaption></figure>
+    </div>
+    <div class="body two">
+      <div>
+        <h3>How it works</h3>
+        <p>A coplanar dielectric sensor, a PCB impedance comb, sits in the build plate. As liquid resin cures into a solid, the impedance across the comb changes, which could let the printer tell when a layer is done instead of relying on a fixed exposure time.</p>
+      </div>
+      <div>
+        <h3>What I did</h3>
+        <p>I modeled the modified build plate in Onshape so it could hold the PCB comb flush with the print surface. We then swept the sensor across different frequencies and printed a test coupon on the modified plate.</p>
+      </div>
+    </div>
+  </article>
+
+  <nav class="next" aria-label="Next project"><a href="remember-when.html">Next: Remember When</a></nav>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      <h2 style="font-size:28px">Let's talk</h2>
+    </div>
+    <div class="mono" style="display:grid;gap:6px;align-content:start">
+      <a href="mailto:tmcdonald@olin.edu">tmcdonald@olin.edu</a>
+      <a href="https://linkedin.com/in/trevor-mcdonald-b6b000269">linkedin.com/in/trevor-mcdonald-b6b000269</a>
+      <a href="https://github.com/trevor-mcdonald">github.com/trevor-mcdonald</a>
+      <a href="resume.pdf">Resume (PDF)</a>
+    </div>
+  </div>
+</footer>
+
+<dialog id="lightbox" aria-label="Enlarged image">
+  <button class="close" type="button" id="lb-close">Close ✕</button>
+  <img id="lb-img" alt="">
+  <p id="lb-cap"></p>
+</dialog>
+
+<script src="site.js"></script>
+</body>
+</html>
