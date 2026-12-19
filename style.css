@@ -114,6 +114,9 @@ dialog .close{position:fixed;top:14px;right:18px;background:#fff;color:#111;bord
 }
 
 /* project pages */
+.g-tall{grid-template-columns:repeat(3,1fr)}
+.g-tall video{flex:none;aspect-ratio:9/16;height:auto}
+.g-tall figure.fit img{aspect-ratio:9/16}
 .tabs{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
 .tabs .wrap{display:flex;gap:28px;overflow-x:auto;scrollbar-width:none}
 .tabs .wrap::-webkit-scrollbar{display:none}
@@ -136,10 +139,12 @@ dialog .close{position:fixed;top:14px;right:18px;background:#fff;color:#111;bord
 .next a:hover{color:var(--accent)}
 @media (max-width:860px){
   .g-portrait{grid-template-columns:1fr}
+  .g-tall{grid-template-columns:1fr 1fr}
   .g-portrait .video-fig video{flex:none;contain:none;height:auto;aspect-ratio:9/16;max-height:80vh}
   .g-portrait .stack{grid-template-columns:1fr 1fr}
 }
 @media (max-width:480px){
   .g-portrait .stack{grid-template-columns:1fr}
+  .g-tall{grid-template-columns:1fr}
   .meta div{grid-template-columns:90px 1fr}
 }
