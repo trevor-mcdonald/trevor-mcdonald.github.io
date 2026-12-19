@@ -7,7 +7,7 @@
 <meta name="description" content="Trevor McDonald, Engineering Design student at Olin College. Assistive technology, mechanisms, and robotics.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,75..100,400..700;1,100,400&display=swap" rel="stylesheet">
 <style>
 :root{
   /* Layout idea: an engineer's project binder. Each project opens with a drawing-style title block (role, team, tools, date), then images, then the story. */
@@ -16,21 +16,20 @@
   --ink:#16191d;
   --muted:#59626c;
   --line:#d3d8d4;
-  --accent:#d9481a;
-  --accent-soft:#f6e3db;
-  --font-display:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;
-  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --accent:#967bb6;
+  --accent-soft:#ede7f4;
+  --font-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --font-body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
   --wrap:1120px;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --paper:#111315;--sheet:#181b1e;--ink:#e8ebe7;--muted:#9aa3ac;--line:#2b3035;--accent:#ff7443;--accent-soft:#33211a;color-scheme:dark;
+    --paper:#111315;--sheet:#181b1e;--ink:#e8ebe7;--muted:#9aa3ac;--line:#2b3035;--accent:#967bb6;--accent-soft:#251f2d;color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --paper:#111315;--sheet:#181b1e;--ink:#e8ebe7;--muted:#9aa3ac;--line:#2b3035;--accent:#ff7443;--accent-soft:#33211a;color-scheme:dark;
+  --paper:#111315;--sheet:#181b1e;--ink:#e8ebe7;--muted:#9aa3ac;--line:#2b3035;--accent:#967bb6;--accent-soft:#251f2d;color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -41,8 +40,8 @@ a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
 a:hover{color:var(--accent)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:var(--font-display);line-height:1.1;text-wrap:balance;margin:0}
-.mono{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.02em}
+h1,h2,h3{font-family:var(--font-display);font-stretch:82%;line-height:1.1;text-wrap:balance;margin:0}
+.mono{font-size:14px}
 
 /* header */
 header.top{border-bottom:1px solid var(--line);background:var(--sheet)}
@@ -57,34 +56,30 @@ header.top{border-bottom:1px solid var(--line);background:var(--sheet)}
 .facts div{display:grid;grid-template-columns:110px 1fr;border-bottom:1px solid var(--line)}
 .facts div:last-child{border-bottom:0}
 .facts dt,.facts dd{margin:0;padding:10px 14px}
-.facts dt{font-family:var(--font-mono);font-size:12px;color:var(--muted);border-right:1px solid var(--line);text-transform:uppercase}
+.facts dt{font-family:var(--font-body);font-size:12px;color:var(--muted);border-right:1px solid var(--line)}
 .facts dd{font-size:15px}
 
 /* index */
 .index{border-top:2px solid var(--ink);margin-bottom:72px}
-.index h2{font-size:15px;font-family:var(--font-mono);font-weight:500;text-transform:uppercase;letter-spacing:.06em;padding:14px 0}
 .index ol{list-style:none;margin:0;padding:0}
-.index li a{display:grid;grid-template-columns:48px 1fr auto;gap:16px;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;align-items:baseline}
+.index li a{display:grid;grid-template-columns:1fr auto;gap:16px;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;align-items:baseline}
 .index li a:hover .nm{color:var(--accent)}
-.index .no{font-family:var(--font-mono);font-size:13px;color:var(--muted)}
 .index .nm{font-family:var(--font-display);font-size:22px;font-weight:600}
-.index .tg{font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:right}
-.group-label{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);padding:22px 0 4px}
+.index .tg{font-size:14px;color:var(--muted);text-align:right}
 
 /* projects */
 .project{padding:56px 0;border-top:1px solid var(--line)}
 .project-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;margin-bottom:28px}
 .project-head h2{font-size:clamp(32px,4.4vw,48px);font-weight:700}
-.project-head .kicker{font-family:var(--font-mono);font-size:12.5px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
 .project-head .sum{font-size:18px;line-height:1.5;margin:14px 0 0;max-width:34ch}
 .tb{display:grid;grid-template-columns:repeat(2,1fr);border:1px solid var(--ink);background:var(--sheet)}
 .tb div{padding:9px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 .tb div:nth-child(2n){border-right:0}
 .tb div.full{grid-column:1/-1;border-right:0}
 .tb div:last-child,.tb div.last{border-bottom:0}
-.tb span{display:block;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.tb span{display:block;font-family:var(--font-body);font-size:11px;color:var(--muted)}
 .tb b{font-weight:500;font-size:15px}
-.status{display:inline-block;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border:1px solid var(--accent);color:var(--accent);border-radius:2px;margin-left:10px;vertical-align:middle}
+.status{display:inline-block;font-family:var(--font-body);font-size:11px;padding:2px 8px;border:1px solid var(--accent);color:var(--accent);border-radius:2px;margin-left:10px;vertical-align:middle}
 
 .gallery{display:grid;gap:12px;margin-bottom:32px}
 .g-hero{grid-template-columns:2fr 1fr}
@@ -101,11 +96,11 @@ figure.wide img{aspect-ratio:16/9}
 figure.tall img{aspect-ratio:3/4}
 figure.free img{aspect-ratio:auto;height:auto}
 figure.fit img{object-fit:contain;background:#fff;padding:8px}
-figcaption{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);padding:7px 10px;border-top:1px solid var(--line);background:var(--sheet)}
+figcaption{font-family:var(--font-body);font-size:11.5px;color:var(--muted);padding:7px 10px;border-top:1px solid var(--line);background:var(--sheet)}
 
 .body{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
 .body.two{grid-template-columns:1fr 1fr}
-.body h3{font-size:14px;font-family:var(--font-mono);font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px;padding-top:10px;border-top:2px solid var(--ink)}
+.body h3{font-size:20px;font-weight:600;margin-bottom:8px;padding-top:10px;border-top:2px solid var(--ink)}
 .body p{margin:0 0 12px;max-width:62ch}
 .body ul{margin:0;padding-left:18px}
 .body li{margin-bottom:6px}
@@ -115,13 +110,13 @@ figcaption{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);padd
 .featured .project-head{margin-bottom:24px}
 .reqs{width:100%;border-collapse:collapse;font-size:15px;margin-top:4px}
 .reqs th,.reqs td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-.reqs th{font-family:var(--font-mono);font-weight:500;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.reqs td:last-child{font-family:var(--font-mono);font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.reqs th{font-family:var(--font-body);font-weight:500;font-size:11.5px;color:var(--muted)}
+.reqs td:last-child{font-family:var(--font-body);font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line)}
 .steps li{padding:16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 .steps li:nth-child(2n){border-right:0}
 .steps li:nth-child(n+3){border-bottom:0}
-.steps .when{font-family:var(--font-mono);font-size:11.5px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.steps .when{font-size:13px;color:var(--muted)}
 .steps b{display:block;font-family:var(--font-display);font-size:19px;margin:4px 0 6px}
 .steps p{margin:0;font-size:14.5px}
 .callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:14px 18px;margin:24px 0 0;font-size:16px}
@@ -136,14 +131,10 @@ figcaption{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);padd
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .card{background:var(--sheet);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:10px}
 .card h3{font-size:24px;font-weight:600}
-.card .kicker{font-family:var(--font-mono);font-size:11.5px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
 .card p{margin:0;font-size:15px}
 .card ul{margin:0;padding-left:18px;font-size:15px}
-.card .tools{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.card .tools{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-family:var(--font-body);font-size:12px;color:var(--muted)}
 
-.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-top:2px solid var(--ink);padding-top:14px;margin:72px 0 8px;flex-wrap:wrap}
-.section-title h2{font-size:clamp(28px,3.6vw,38px)}
-.section-title p{margin:0;color:var(--muted);max-width:52ch}
 
 footer{margin-top:80px;border-top:1px solid var(--line);background:var(--sheet)}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-block:32px}
@@ -152,8 +143,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 dialog{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh}
 dialog::backdrop{background:rgba(10,12,14,.86)}
 dialog img{max-width:94vw;max-height:86vh;object-fit:contain;background:#fff}
-dialog p{color:#eee;font-family:var(--font-mono);font-size:12.5px;margin:8px 0 0}
-dialog .close{position:fixed;top:14px;right:18px;background:#fff;color:#111;border:0;font:500 13px var(--font-mono);padding:8px 12px;cursor:pointer}
+dialog p{color:#eee;font-family:var(--font-body);font-size:12.5px;margin:8px 0 0}
+dialog .close{position:fixed;top:14px;right:18px;background:#fff;color:#111;border:0;font:500 13px var(--font-body);padding:8px 12px;cursor:pointer}
 
 @media (max-width:860px){
   .intro,.project-head{grid-template-columns:1fr;gap:24px}
@@ -165,8 +156,8 @@ dialog .close{position:fixed;top:14px;right:18px;background:#fff;color:#111;bord
 @media (max-width:480px){
   .g-hero,.g-3,.g-2,.g-hero .stack,.steps{grid-template-columns:1fr}
   .steps li{border-right:0;border-bottom:1px solid var(--line)}
-  .index li a{grid-template-columns:36px 1fr}
-  .index .tg{grid-column:2;text-align:left}
+  .index li a{grid-template-columns:1fr}
+  .index .tg{text-align:left}
   .tb{grid-template-columns:1fr}
   .tb div{border-right:0}
 }
@@ -176,7 +167,7 @@ dialog .close{position:fixed;top:14px;right:18px;background:#fff;color:#111;bord
 
 <header class="top">
   <div class="wrap top-inner">
-    <span class="mono">TREVOR McDONALD · ENGINEERING DESIGN · OLIN COLLEGE</span>
+    <span class="mono">Trevor McDonald</span>
     <nav class="mono" aria-label="Main">
       <a href="#work">Work</a>
       <a href="resume.pdf">Resume</a>
@@ -202,25 +193,18 @@ dialog .close{position:fixed;top:14px;right:18px;background:#fff;color:#111;bord
   </section>
 
   <nav class="index" id="work" aria-label="Project index">
-    <h2>Project index</h2>
-    <div class="group-label">College · Olin, 2025 to now</div>
     <ol>
-      <li><a href="#braille"><span class="no">01</span><span class="nm">Braille Learning Device</span><span class="tg">Assistive tech · co-design · CAD</span></a></li>
-      <li><a href="#cure"><span class="no">02</span><span class="nm">Resin Cure Sensor</span><span class="tg">Sensing · PCB · hackathon</span></a></li>
-      <li><a href="#origins"><span class="no">03</span><span class="nm">Origins Kinetic Sculpture</span><span class="tg">Mechanisms · machining</span></a></li>
-    </ol>
-    <div class="group-label">Earlier work · high school</div>
-    <ol>
-      <li><a href="#remember"><span class="no">04</span><span class="nm">Remember When</span><span class="tg">Empathetic design</span></a></li>
-      <li><a href="#contraptions"><span class="no">05</span><span class="nm">CAD Contraptions</span><span class="tg">Physical interfaces</span></a></li>
+      <li><a href="#braille"><span class="nm">Braille Learning Device</span><span class="tg">Assistive tech · Human factors engineering</span></a></li>
+      <li><a href="#cure"><span class="nm">Resin Cure Sensor</span><span class="tg">Sensing · Hackathon</span></a></li>
+      <li><a href="#origins"><span class="nm">Origins Kinetic Sculpture</span><span class="tg">Mechanical design · Machining</span></a></li>
+      <li><a href="#remember"><span class="nm">Remember When</span><span class="tg">Empathetic design · User interaction</span></a></li>
+      <li><a href="#contraptions"><span class="nm">CAD Contraptions</span><span class="tg">Physical interfaces · User interaction</span></a></li>
     </ol>
   </nav>
 
-  <!-- 01 BRAILLE -->
   <article class="featured" id="braille">
     <div class="project-head">
       <div>
-        <div class="kicker">01 · Olin Assistive Technology Lab</div>
         <h2>Braille Learning Device</h2>
         <p class="sum">An open-source, portable device that helps people who lost their sight later in life learn braille on their own.</p>
       </div>
@@ -290,11 +274,9 @@ dialog .close{position:fixed;top:14px;right:18px;background:#fff;color:#111;bord
     </div>
   </article>
 
-  <!-- 02 CURE SENSOR -->
   <article class="project" id="cure">
     <div class="project-head">
       <div>
-        <div class="kicker">02 · Formlabs Hackathon</div>
         <h2>Resin Cure Sensor</h2>
         <p class="sum">A sensor built into a Form 3 build plate that detects when each layer of resin has cured.</p>
       </div>
@@ -323,11 +305,9 @@ dialog .close{position:fixed;top:14px;right:18px;background:#fff;color:#111;bord
     </div>
   </article>
 
-  <!-- 03 ORIGINS -->
   <article class="project" id="origins">
     <div class="project-head">
       <div>
-        <div class="kicker">03 · Mechanical Prototyping</div>
         <h2>Origins Kinetic Sculpture</h2>
         <p class="sum">An album cover brought to life: a walking figure, swaying vines, a rising building and spinning flowers, all from one motor.</p>
       </div>
@@ -353,16 +333,10 @@ dialog .close{position:fixed;top:14px;right:18px;background:#fff;color:#111;bord
     </div>
   </article>
 
-  <div class="section-title">
-    <h2>Earlier work</h2>
-    <p>High school projects that started the thread: designing around a specific person's needs.</p>
-  </div>
 
-  <!-- 04 REMEMBER WHEN -->
   <article class="project" id="remember">
     <div class="project-head">
       <div>
-        <div class="kicker">04 · Empathetic design</div>
         <h2>Remember When</h2>
         <p class="sum">A backlit photo carousel for my grandfather, built from family memories as he began losing his ability to read.</p>
       </div>
@@ -383,11 +357,9 @@ dialog .close{position:fixed;top:14px;right:18px;background:#fff;color:#111;bord
     </div>
   </article>
 
-  <!-- 05 CAD CONTRAPTIONS -->
   <article class="project" id="contraptions">
     <div class="project-head">
       <div>
-        <div class="kicker">05 · Physical interfaces</div>
         <h2>CAD Contraptions</h2>
         <p class="sum">Physical widgets that each control one parameter of a 3D teapot model, to make learning CAD less intimidating.</p>
       </div>
