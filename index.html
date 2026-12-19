@@ -7,7 +7,7 @@
 <meta name="description" content="Trevor McDonald, Engineering Design student at Olin College. Assistive technology, mechanisms, and robotics.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,75..100,400..700;1,100,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
   /* Layout idea: an engineer's project binder. Each project opens with a drawing-style title block (role, team, tools, date), then images, then the story. */
@@ -18,8 +18,8 @@
   --line:#d3d8d4;
   --accent:#967bb6;
   --accent-soft:#ede7f4;
-  --font-display:"Archivo","Arial Narrow",Arial,sans-serif;
-  --font-body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"Host Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:"Host Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
   --wrap:1120px;
   color-scheme:light;
 }
@@ -40,7 +40,7 @@ a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
 a:hover{color:var(--accent)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:var(--font-display);font-stretch:82%;line-height:1.1;text-wrap:balance;margin:0}
+h1,h2,h3{font-family:var(--font-display);letter-spacing:-.015em;line-height:1.1;text-wrap:balance;margin:0}
 .mono{font-size:14px}
 
 /* header */
@@ -52,12 +52,9 @@ header.top{border-bottom:1px solid var(--line);background:var(--sheet)}
 .intro h1{font-size:clamp(44px,7vw,80px);font-weight:700;letter-spacing:-.01em}
 .intro .lede{font-size:21px;line-height:1.45;margin:18px 0 0;max-width:30ch}
 .intro .lede em{font-style:normal;color:var(--accent)}
-.facts{border:1px solid var(--line);background:var(--sheet)}
-.facts div{display:grid;grid-template-columns:110px 1fr;border-bottom:1px solid var(--line)}
-.facts div:last-child{border-bottom:0}
-.facts dt,.facts dd{margin:0;padding:10px 14px}
-.facts dt{font-family:var(--font-body);font-size:12px;color:var(--muted);border-right:1px solid var(--line)}
-.facts dd{font-size:15px}
+.whoami{font-size:18px;line-height:1.5}
+.whoami p{margin:0}
+.whoami p+p{margin-top:4px}
 
 /* index */
 .index{border-top:2px solid var(--ink);margin-bottom:72px}
@@ -127,6 +124,7 @@ figcaption{font-family:var(--font-body);font-size:11.5px;color:var(--muted);padd
 .video p{margin:8px 0 0;color:var(--muted)}
 .video-fig{display:flex;flex-direction:column}
 .video-fig video{width:100%;flex:1;min-height:0;object-fit:cover;display:block;background:#000}
+.g-2 .video-fig video{flex:none;aspect-ratio:4/3}
 /* compact cards for in-progress and data work */
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .card{background:var(--sheet);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:10px}
@@ -185,18 +183,19 @@ dialog .close{position:fixed;top:14px;right:18px;background:#fff;color:#111;bord
       <h1>Trevor McDonald</h1>
       <p class="lede">I design and build physical things <em>with</em> the people who will use them.</p>
     </div>
-    <dl class="facts">
-      <div><dt>Studying</dt><dd>B.S. Engineering Design, Olin College, May 2029</dd></div>
-      <div><dt>Focus</dt><dd>Assistive technology, mechanisms, robotics</dd></div>
-      <div><dt>Contact</dt><dd><a href="mailto:tmcdonald@olin.edu">tmcdonald@olin.edu</a></dd></div>
-    </dl>
+    <div class="whoami">
+      <p>Engineering and Design student, Olin College, class of 2029.</p>
+      <p><a href="mailto:tmcdonald@olin.edu">tmcdonald@olin.edu</a></p>
+    </div>
   </section>
 
   <nav class="index" id="work" aria-label="Project index">
     <ol>
       <li><a href="#braille"><span class="nm">Braille Learning Device</span><span class="tg">Assistive tech · Human factors engineering</span></a></li>
+      <li><a href="#wallstreet"><span class="nm">Wall Street</span><span class="tg">Robotics · Steering · Thrust vectoring</span></a></li>
       <li><a href="#cure"><span class="nm">Resin Cure Sensor</span><span class="tg">Sensing · Hackathon</span></a></li>
       <li><a href="#origins"><span class="nm">Origins Kinetic Sculpture</span><span class="tg">Mechanical design · Machining</span></a></li>
+      <li><a href="#soil"><span class="nm">Soil Drum</span><span class="tg">Mechanical design · Arduino · Soil testing</span></a></li>
       <li><a href="#remember"><span class="nm">Remember When</span><span class="tg">Empathetic design · User interaction</span></a></li>
       <li><a href="#contraptions"><span class="nm">CAD Contraptions</span><span class="tg">Physical interfaces · User interaction</span></a></li>
     </ol>
@@ -274,6 +273,50 @@ dialog .close{position:fixed;top:14px;right:18px;background:#fff;color:#111;bord
     </div>
   </article>
 
+  <article class="project" id="wallstreet">
+    <div class="project-head">
+      <div>
+        <h2>Wall Street</h2>
+        <p class="sum">A four-wheeled car with two rotating propellers that vector thrust, allowing the car to stick to and drive on steep or vertical surfaces.</p>
+      </div>
+      <div class="tb">
+        <div><span>My role</span><b>Steering and Assembly Lead</b></div>
+        <div><span>Dates</span><b>Fall 2026</b></div>
+        <div><span>Team</span><b>5 people, Principles of Integrated Engineering</b></div>
+        <div><span>Final car mass</span><b>2.63 kg</b></div>
+        <div class="full last"><span>Project site</span><b><a href="https://olincollege.github.io/pie-2026/wall-street/">olincollege.github.io/pie-2026/wall-street</a></b></div>
+      </div>
+    </div>
+    <div class="gallery g-2">
+      <figure class="video-fig"><video src="img/ws-flip.mp4" poster="img/ws-flip-poster.jpg" autoplay muted loop playsinline controls aria-label="Wall Street driving across the floor and flipping up onto a vertical wall"></video><figcaption>Wall Street flipping onto the wall</figcaption></figure>
+      <figure class="fit"><button type="button" data-full="img/ws-cad.jpg"><img src="img/ws-cad.jpg" alt="Labeled CAD model of the car showing the gimbals, drone motors and propellers, wheels, steering, and battery and IMU mounting"></button><figcaption>Mechanical diagram</figcaption></figure>
+    </div>
+    <div class="gallery g-3">
+      <figure><button type="button" data-full="img/ws-wall.jpg"><img src="img/ws-wall.jpg" alt="The car held against a vertical wall by its two propellers"></button><figcaption>Climbing wall</figcaption></figure>
+      <figure class="fit"><button type="button" data-full="img/ws-steering.jpg"><img src="img/ws-steering.jpg" alt="Exploded CAD view of a front wheel with its steering knuckle, servo mount and linkage"></button><figcaption>Steering exploded model</figcaption></figure>
+      <figure><button type="button" data-full="img/ws-wheels.jpg"><img src="img/ws-wheels.jpg" alt="A row of 3D-printed wheels in different colors and designs laid out on a table"></button><figcaption>Wheel iterations</figcaption></figure>
+    </div>
+    <div class="body two">
+      <div>
+        <h3>How it works</h3>
+        <p>The thrust generated by the two propellers increases the normal force on the wheels, creating enough friction to prevent the car from sliding down a vertical surface.</p>
+        <p>Each propeller is mounted in a single-axis gimbal controlled by a servo. Rotating the propellers allows us to both push the car into the wall and move it along the wall.</p>
+      </div>
+      <div>
+        <h3>Steering</h3>
+        <p>For the steering, we were initially deciding between a rack and pinion, and a steering knuckle. The rack and pinion is what a lot of cars use, but the design constraint for us is that we had very little width to work with to have a rack. We didn't have access to the entire wheel base, we only had about an inch and a half for each wheel. Therefore we went for a steering knuckle where we used aluminum wire as part of the rotating linkage. The aluminum wire helped to lightweight the steering system.</p>
+      </div>
+      <div>
+        <h3>Wheel size</h3>
+        <p>For weight reasons we kept these relatively small, but they needed to be large enough so the gimbal could rotate a full 360. Originally, our outer diameter was 7.4in, which was enough for the gimbal to fully rotate when on the ground. However, when we were testing on the wall, the edge of the gimbal was hitting the ground. To fix this we increased our wheel diameter to 7.9 inches.</p>
+      </div>
+      <div>
+        <h3>Final system</h3>
+        <p>Wall Street is able to drive around both on the ground and on the wall. It is also able to go from the ground to the wall and from the wall to the ground. It is also able to steer on the ground, but it can't steer on the wall yet.</p>
+      </div>
+    </div>
+  </article>
+
   <article class="project" id="cure">
     <div class="project-head">
       <div>
@@ -333,6 +376,55 @@ dialog .close{position:fixed;top:14px;right:18px;background:#fff;color:#111;bord
     </div>
   </article>
 
+
+  <article class="project" id="soil">
+    <div class="project-head">
+      <div>
+        <h2>Soil Drum</h2>
+        <p class="sum">A desktop machine that meters biochar by counting screw turns and tumbles it into soil in a rotating drum.</p>
+      </div>
+      <div class="tb">
+        <div><span>Course</span><b>Bioengineering</b></div>
+        <div><span>Dates</span><b>Fall 2026</b></div>
+        <div><span>Feed screw</span><b>40 mm pitch, 3.3 turns</b></div>
+        <div><span>Batch</span><b>About 700 g</b></div>
+        <div class="full last"><span>Tools</span><b>Onshape, 3D printing, Arduino Nano, stepper motors</b></div>
+      </div>
+    </div>
+    <div class="gallery g-hero">
+      <figure><button type="button" data-full="img/soil-drum.jpg"><img src="img/soil-drum.jpg" alt="The soil drum: a cardboard drum on red printed rollers, with a black feed tube and a cardboard hopper on a wooden base"></button><figcaption>The assembled soil drum</figcaption></figure>
+      <div class="stack">
+        <figure class="fit"><button type="button" data-full="img/soil-cad.jpg"><img src="img/soil-cad.jpg" alt="Four views of the Onshape model of the soil drum"></button><figcaption>Onshape model of the soil drum</figcaption></figure>
+        <figure><button type="button" data-full="img/soil-feed.jpg"><img src="img/soil-feed.jpg" alt="View into the outlet of the feed tube showing the printed screw, with the drum rollers in front"></button><figcaption>Feed tube outlet and screw</figcaption></figure>
+      </div>
+    </div>
+    <div class="gallery g-3">
+      <figure><button type="button" data-full="img/soil-planter.jpg"><img src="img/soil-planter.jpg" alt="The cardboard drum standing upright on its closed end as a planter"></button><figcaption>The removed drum standing upright as a planter</figcaption></figure>
+      <figure><button type="button" data-full="img/soil-electronics.jpg"><img src="img/soil-electronics.jpg" alt="Power supply, Arduino Nano on a breadboard and two stepper drivers wired beside the machine"></button><figcaption>Control electronics</figcaption></figure>
+      <figure><button type="button" data-full="img/soil-cups.jpg"><img src="img/soil-cups.jpg" alt="Nine clear cups of soil with moisture sensors pushed into each one"></button><figcaption>The nine test cups with moisture sensors in place</figcaption></figure>
+    </div>
+    <div class="body two">
+      <div>
+        <h3>Where it started</h3>
+        <p>This originally started as a project that was just going to be me using special soil products to find what would help make it grow best.</p>
+        <p>Biochar is charcoal made by heating plant material, such as wood chips, with very little oxygen. It is carbon-rich, with a very large surface area. Interestingly, this idea stems from indigenous knowledge. Indigenous peoples of the Amazon Basin built <i>terra preta</i> (“black earth”) by working charcoal, bone, pottery, and compost into poor soils, and those soils remain fertile centuries later.</p>
+      </div>
+      <div>
+        <h3>The machine</h3>
+        <p>Its purpose is to make identical, measured batches, so that a dose can be tested, repeated, and taught. The feed tube is an archimedes screw that dispenses additive soil into the main drum. It receives the additive through a funnel, and spins powered by a stepper motor.</p>
+        <p>The drum is not fastened to the machine. It rests on the rollers and lifts straight off, and with its closed end down it stands upright as a planter, with the feed opening at the top. A batch can therefore be mixed and planted in the same container.</p>
+      </div>
+      <div>
+        <h3>Electronics</h3>
+        <p>An Arduino Nano on a breadboard drives both motors through two microstep driver modules, powered by a 24 V switching power supply. To run the program, one can control it through the serial monitor as the program prompts the user through that. The commands are simple and easy to use for even elementary students.</p>
+      </div>
+      <div>
+        <h3>Soil moisture test</h3>
+        <p>The soil moisture test aimed to show whether biochar helps soil hold water, using coconut coir as a high-retention comparison. Nine clear plastic cups each held a 150 g sample, split into three sample types of three cups: plain soil, soil with 10% biochar by mass, and soil with 10% coconut coir by mass. Moisture was read with capacitive soil moisture sensors connected to an Arduino.</p>
+        <p>The test did not produce a usable comparison between treatments. The coir cups read drier than both, which is the opposite of what coir should do.</p>
+      </div>
+    </div>
+  </article>
 
   <article class="project" id="remember">
     <div class="project-head">
