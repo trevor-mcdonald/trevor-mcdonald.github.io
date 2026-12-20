@@ -151,28 +151,29 @@ dialog .close{position:fixed;top:14px;right:18px;background:#fff;color:#111;bord
 
 /* home: portrait and trading-card deck */
 .portrait{width:220px;height:auto;margin:0 0 18px}
-.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:30px 28px;padding:12px 8px 80px 0}
-.tcard{position:relative;display:flex;background:var(--accent);padding:9px;border-radius:16px;text-decoration:none;color:var(--ink);box-shadow:0 0 0 2px var(--ink),7px 7px 0 var(--ink);transition:transform .18s ease,box-shadow .18s ease;overflow:hidden}
-.tcard::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,rgba(255,255,255,0) 60%);transform:translateX(-120%);transition:transform .6s ease}
-.tcard:hover{transform:translate(-3px,-5px) rotate(-1.2deg);box-shadow:0 0 0 2px var(--ink),11px 12px 0 var(--ink);color:var(--ink)}
-.tcard:hover::after{transform:translateX(120%)}
-.tcard:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
-@media (prefers-reduced-motion:reduce){.tcard,.tcard::after{transition:none}.tcard:hover{transform:none}.tcard::after{display:none}}
-.tc-inner{display:flex;flex-direction:column;gap:8px;flex:1;background:var(--sheet);border-radius:9px;padding:9px;border:2px solid var(--ink)}
-.tc-name{display:flex;justify-content:space-between;align-items:baseline;gap:8px;background:var(--accent-soft);border:1.5px solid var(--ink);border-radius:6px;padding:7px 10px;font-weight:650;font-size:17px;line-height:1.2}
-.tc-art{display:block;border:2px solid var(--ink);border-radius:4px;overflow:hidden;aspect-ratio:4/3;background:#fff}
-.tc-art img{width:100%;height:100%;object-fit:cover}
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px;padding:8px 0 80px}
+.tcard{display:flex;background:var(--accent);padding:9px;border-radius:16px;text-decoration:none;color:var(--ink)}
+.tcard:hover{color:var(--ink)}
+.tcard:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.tc-inner{display:flex;flex-direction:column;gap:8px;flex:1;background:var(--sheet);border-radius:9px;padding:12px}
+.tc-name{font-weight:650;font-size:18px;line-height:1.2;transition:color .2s ease}
+.tc-art{position:relative;display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden;aspect-ratio:4/3;background:#fff}
+.tc-art img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
 .tc-art.fit img{object-fit:contain;padding:6px}
-.tc-type{background:var(--accent-soft);border:1.5px solid var(--ink);border-radius:6px;padding:5px 10px;font-size:13px;font-weight:500}
-.tc-text{flex:1;font-size:14px;line-height:1.45;border:1px solid var(--line);border-radius:4px;padding:9px 10px;background:var(--paper)}
-.tc-foot{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted);padding:0 2px}
+.tc-art::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);transform:translateX(-110%);transition:transform .7s ease}
+.tcard:hover .tc-art img{transform:scale(1.07)}
+.tcard:hover .tc-art::after{transform:translateX(110%)}
+.tcard:hover .tc-name{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.tc-art img,.tc-art::after,.tc-name{transition:none}.tcard:hover .tc-art img{transform:none}.tc-art::after{display:none}}
+.tc-type{font-size:13px;color:var(--muted)}
+.tc-text{flex:1;font-size:14px;line-height:1.45;border-top:1px solid var(--line);padding-top:8px}
+.tc-foot{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
 @media (max-width:560px){
-  .deck{grid-template-columns:1fr 1fr;gap:18px 16px;padding-right:6px}
-  .tcard{box-shadow:0 0 0 2px var(--ink),4px 4px 0 var(--ink)}
+  .deck{grid-template-columns:1fr 1fr;gap:12px}
   .tcard{padding:6px;border-radius:12px}
   .tc-inner{padding:6px;gap:6px}
-  .tc-name{font-size:14px;padding:5px 7px}
-  .tc-type{font-size:11.5px;padding:4px 7px}
+  .tc-name{font-size:14px}
+  .tc-type{font-size:11.5px}
   .tc-text{display:none}
   .tc-foot{font-size:11px;flex-direction:column;gap:0}
   .portrait{width:180px}
