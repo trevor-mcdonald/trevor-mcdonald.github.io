@@ -50,7 +50,7 @@
         <div><dt>Role</dt><dd>Build plate CAD, sensor integration</dd></div>
         <div><dt>Dates</dt><dd>Spring 2026</dd></div>
         <div><dt>Team</dt><dd>4 people</dd></div>
-        <div><dt>Result</dt><dd>Detected cure of each layer</dd></div>
+        <div><dt>Result</dt><dd>Detected the curing of a 60 micron layer</dd></div>
         <div><dt>Tools</dt><dd>Onshape, custom PCB, MATLAB</dd></div>
       </dl>
     </div>
@@ -61,6 +61,10 @@
     </div>
     <div class="body two">
       <div>
+        <h3>Goal</h3>
+        <p>Prove viability of dielectric sensing for SLA resin materials and explore potential applications.</p>
+      </div>
+      <div>
         <h3>How it works</h3>
         <p>A coplanar dielectric sensor, a PCB impedance comb, sits in the build plate. As liquid resin cures into a solid, the impedance across the comb changes, which could let the printer tell when a layer is done instead of relying on a fixed exposure time.</p>
       </div>
@@ -68,7 +72,35 @@
         <h3>What I did</h3>
         <p>I modeled the modified build plate in Onshape so it could hold the PCB comb flush with the print surface. We then swept the sensor across different frequencies and printed a test coupon on the modified plate.</p>
       </div>
+      <div>
+        <h3>What this sensor could do</h3>
+        <ul>
+          <li>Measure oxidation layer thickness against print surface</li>
+          <li>Monitor part bed adhesion</li>
+          <li>Calibrate exposure times for optimal curing</li>
+          <li>High-accuracy bed leveling</li>
+        </ul>
+      </div>
     </div>
+    <section class="process">
+      <h3>Process</h3>
+    <div class="step">
+      <p class="step-text">We tested resin frequency response from 10 kHz to 5 MHz. The best frequency for our comb was about 245 kHz.</p>
+      <div class="gallery g-3">
+        <figure><button type="button" data-full="img/cure-comb.jpg"><img src="img/cure-comb.jpg" alt="Green PCB impedance comb sensors on the bench" loading="lazy"></button><figcaption>PCB impedance comb</figcaption></figure>
+        <figure><button type="button" data-full="img/cure-bench.jpg"><img src="img/cure-bench.jpg" alt="Benchtop test rig with an oscilloscope and sensor boards" loading="lazy"></button><figcaption>Benchtop test rig</figcaption></figure>
+        <figure class="fit"><button type="button" data-full="img/cure-frequency.jpg"><img src="img/cure-frequency.jpg" alt="Plots of the resin frequency response across the sweep" loading="lazy"></button><figcaption>Resin frequency response</figcaption></figure>
+      </div>
+    </div>
+    <div class="step">
+      <p class="step-text">We experimented with varying resin thicknesses and succeeded in detecting the curing of a 60 micron layer of resin.</p>
+      <div class="gallery g-3">
+        <figure><button type="button" data-full="img/cure-60micron.jpg"><img src="img/cure-60micron.jpg" alt="A thin cured resin sample on a clear slide labeled Test 20" loading="lazy"></button><figcaption>Test 20: detected a 60 micron layer</figcaption></figure>
+        <figure class="fit"><button type="button" data-full="img/cure-response.jpg"><img src="img/cure-response.jpg" alt="Voltage over time for several thin resin samples curing" loading="lazy"></button><figcaption>Voltage response of fully (solid) and partially (dashed) cured samples</figcaption></figure>
+        <figure><button type="button" data-full="img/cure-samples.jpg"><img src="img/cure-samples.jpg" alt="Rows of cured resin test samples laid out on a table" loading="lazy"></button><figcaption>Our test samples</figcaption></figure>
+      </div>
+    </div>
+    </section>
   </article>
 
   <nav class="next" aria-label="Next project"><a href="remember-when.html">Next: Remember When</a></nav>

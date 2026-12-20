@@ -114,6 +114,16 @@ dialog .close{position:fixed;top:14px;right:18px;background:#fff;color:#111;bord
 }
 
 /* project pages */
+.process{margin-top:44px}
+.process>h3{font-size:22px;font-weight:600;padding-top:12px;border-top:2px solid var(--ink);margin-bottom:18px}
+.step{margin-bottom:28px}
+.step-text{max-width:70ch;margin:0 0 12px}
+.step .gallery{margin-bottom:0}
+.process figure{display:flex;flex-direction:column}
+.process figure button{height:auto;flex:1}
+.g-4{grid-template-columns:repeat(4,1fr)}
+.g-rw{grid-template-columns:2fr 1fr}
+.g-rw figure img{aspect-ratio:auto;height:auto}
 .g-tall{grid-template-columns:repeat(3,1fr)}
 .g-tall video{flex:none;aspect-ratio:9/16;height:auto}
 .g-tall figure.fit img{aspect-ratio:9/16}
@@ -139,6 +149,8 @@ dialog .close{position:fixed;top:14px;right:18px;background:#fff;color:#111;bord
 .next a:hover{color:var(--accent)}
 @media (max-width:860px){
   .g-portrait{grid-template-columns:1fr}
+  .g-4{grid-template-columns:1fr 1fr}
+  .g-rw{grid-template-columns:1fr}
   .g-tall{grid-template-columns:1fr 1fr}
   .g-portrait .video-fig video{flex:none;contain:none;height:auto;aspect-ratio:9/16;max-height:80vh}
   .g-portrait .stack{grid-template-columns:1fr 1fr}
